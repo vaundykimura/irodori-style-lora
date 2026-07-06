@@ -1,0 +1,35 @@
+# ==== 学習データ・重み・生成音声（絶対にコミットしない）====
+# 学習素材・LoRA重み・潜在・manifest・生成音声はライセンス/権利上コミットしない。
+data/
+source_audio/
+eval/outputs/
+*.wav
+*.mp3
+*.flac
+*.pt
+*.safetensors
+*.pth
+*.ckpt
+
+# ==== 大容量・再生成可能（GitHubに載せない）====
+# Irodori-TTS: 上流(MIT)。README手順で clone + uv sync
+Irodori-TTS/
+# ffmpeg-shared: 同梱バイナリ。READMEのURLからDL
+ffmpeg-shared/
+.venv/
+**/.venv/
+
+# ==== 生成物・ログ・キャッシュ ====
+# 生成される聴き比べHTML（音声を参照するので配布不可）
+eval/*.html
+*.log
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# ==== 内部メモ（事業/設計の詳細を含むため非公開） ====
+docs/
+
+# ==== 保存音声 ====
+生成音声/
+tts-poc-output/

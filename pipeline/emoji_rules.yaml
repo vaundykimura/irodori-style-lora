@@ -1,0 +1,24 @@
+# 非言語→絵文字の対応表。Step4がテキストへ絵文字を付与する際に使う。
+# Phase 0の絵文字プローブ(listen_baseline.html)で「既存語彙に効くもの」を確認してから
+# 採用を確定する。デフォルトはモデルカードで実在が確認できた安全な絵文字のみ。
+
+# モデルカードで確認済み（安全）
+confirmed:
+  sigh: "😮‍💨"      # ため息
+  laugh: "🤭"       # 含み笑い
+  cry: "😭"         # 泣き
+
+# NSFW寄り（Phase0プローブで効果を確認 → 効けば採用、効かなければ不使用）
+probational:
+  moan: "🥵"        # 喘ぎ・発情
+  breath: "💦"      # 吐息・汗
+  affection: "♡"    # 甘え（テキスト記号としても機能）
+  embarrassed: "😳" # 恥じらい
+
+# bucket→付与する絵文字（probationalの採否はStep4の--use-probational-emojiで切替）
+bucket_emoji:
+  neutral: []
+  whisper: ["breath"]
+  breathy: ["breath"]
+  moan: ["moan", "breath"]
+  climax: ["moan"]
